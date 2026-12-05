@@ -3,177 +3,280 @@
   "type": "device",
   "name": "ONE / Open Digital Education",
   "description": {
-    "en": "ENT primaire : cahier de liaison et agenda",
-    "fr": "Intégration ONE / Open Digital Education pour Gladys Assistant.",
-    "de": "ONE / Open Digital Education-Integration für Gladys Assistant.",
-    "es": "Integración de ONE / Open Digital Education para Gladys Assistant."
+    "en": "School portal: liaison book, messages and agenda",
+    "fr": "ENT primaire : cahier de liaison, messages et agenda",
+    "de": "Schulportal: Mitteilungsheft, Nachrichten, Kalender",
+    "es": "Portal escolar: cuaderno de enlace, mensajes y agenda"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-one-open-digital-education:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-one-open-digital-education/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Use the address of your school portal (ONE / Open Digital Education) and the login of the parent account.",
+        "fr": "Utilisez l'adresse de votre ENT (ONE / Open Digital Education) et l'identifiant du compte parent.",
+        "de": "Verwenden Sie die Adresse Ihres Schulportals (ONE / Open Digital Education) und die Zugangsdaten des Elternkontos.",
+        "es": "Use la dirección de su portal escolar (ONE / Open Digital Education) y el usuario de la cuenta de padres."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "server_url",
+      "type": "string",
+      "label": {
+        "en": "Portal address",
+        "fr": "Adresse de l'ENT",
+        "de": "Portaladresse",
+        "es": "Dirección del portal"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Address of your school portal, starting with https://.",
+        "fr": "Adresse de votre ENT, commençant par https://.",
+        "de": "Adresse Ihres Schulportals, beginnend mit https://.",
+        "es": "Dirección de su portal escolar, que empieza por https://."
+      },
+      "placeholder": {
+        "en": "e.g. https://ent.example.fr",
+        "fr": "ex. https://ent.exemple.fr",
+        "de": "z. B. https://ent.beispiel.fr",
+        "es": "p. ej. https://ent.ejemplo.fr"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "login",
+      "type": "string",
+      "label": {
+        "en": "Login",
+        "fr": "Identifiant",
+        "de": "Benutzername",
+        "es": "Usuario"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Login of the parent account.",
+        "fr": "Identifiant du compte parent.",
+        "de": "Benutzername des Elternkontos.",
+        "es": "Usuario de la cuenta de padres."
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "description": {
+        "en": "Password of the parent account, stored by Gladys.",
+        "fr": "Mot de passe du compte parent, conservé par Gladys.",
+        "de": "Passwort des Elternkontos, von Gladys gespeichert.",
+        "es": "Contraseña de la cuenta de padres, guardada por Gladys."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the portal is read, in seconds (5 minutes minimum).",
+        "fr": "Fréquence de lecture de l'ENT, en secondes (5 minutes minimum).",
+        "de": "Wie oft das Portal gelesen wird, in Sekunden (mindestens 5 Minuten).",
+        "es": "Con qué frecuencia se lee el portal, en segundos (mínimo 5 minutos)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 900,
+      "min": 300,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_schoolbook_word",
+      "label": {
+        "en": "New liaison word",
+        "fr": "Nouveau mot du cahier de liaison",
+        "de": "Neue Mitteilung im Mitteilungsheft",
+        "es": "Nuevo aviso del cuaderno de enlace"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A new word appeared in the liaison book.",
+        "fr": "Un nouveau mot est apparu dans le cahier de liaison.",
+        "de": "Eine neue Mitteilung ist im Mitteilungsheft erschienen.",
+        "es": "Ha aparecido un nuevo aviso en el cuaderno de enlace."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "key": "author",
+          "type": "string",
+          "label": {
+            "en": "Author",
+            "fr": "Auteur",
+            "de": "Autor",
+            "es": "Autor"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "title",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Title",
+            "fr": "Titre",
+            "de": "Titel",
+            "es": "Título"
+          }
+        },
+        {
+          "key": "author",
+          "type": "string",
+          "label": {
+            "en": "Author",
+            "fr": "Auteur",
+            "de": "Autor",
+            "es": "Autor"
+          }
+        },
+        {
+          "key": "date",
+          "type": "string",
+          "label": {
+            "en": "Date",
+            "fr": "Date",
+            "de": "Datum",
+            "es": "Fecha"
+          }
+        }
+      ]
+    },
+    {
+      "key": "new_message",
+      "label": {
+        "en": "New unread message",
+        "fr": "Nouveau message non lu",
+        "de": "Neue ungelesene Nachricht",
+        "es": "Nuevo mensaje sin leer"
+      },
+      "description": {
+        "en": "The number of unread messages went up.",
+        "fr": "Le nombre de messages non lus a augmenté.",
+        "de": "Die Zahl der ungelesenen Nachrichten ist gestiegen.",
+        "es": "El número de mensajes sin leer ha aumentado."
+      },
+      "variables": [
+        {
+          "key": "unread",
+          "type": "number",
+          "label": {
+            "en": "Unread messages",
+            "fr": "Messages non lus",
+            "de": "Ungelesene Nachrichten",
+            "es": "Mensajes sin leer"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_school_data",
+      "label": {
+        "en": "Refresh school data",
+        "fr": "Actualiser les données scolaires",
+        "de": "Schuldaten aktualisieren",
+        "es": "Actualizar los datos escolares"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the portal now and return the counters.",
+        "fr": "Lit l'ENT maintenant et renvoie les compteurs.",
+        "de": "Liest das Portal jetzt und liefert die Zähler.",
+        "es": "Lee el portal ahora y devuelve los contadores."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "unread_messages",
+          "type": "number",
+          "label": {
+            "en": "Unread messages",
+            "fr": "Messages non lus",
+            "de": "Ungelesene Nachrichten",
+            "es": "Mensajes sin leer"
+          }
+        },
+        {
+          "key": "unread_words",
+          "type": "number",
+          "label": {
+            "en": "Unread words",
+            "fr": "Mots non lus",
+            "de": "Ungelesene Mitteilungen",
+            "es": "Avisos sin leer"
+          }
+        },
+        {
+          "key": "events_today",
+          "type": "number",
+          "label": {
+            "en": "Events today",
+            "fr": "Événements aujourd'hui",
+            "de": "Termine heute",
+            "es": "Eventos de hoy"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "school_overview",
+      "label": {
+        "en": "School overview",
+        "fr": "Vue d'ensemble scolaire",
+        "de": "Schulübersicht",
+        "es": "Resumen escolar"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Unread messages and words, and the next agenda events.",
+        "fr": "Messages et mots non lus, prochains événements de l'agenda.",
+        "de": "Ungelesene Nachrichten und Mitteilungen, nächste Termine.",
+        "es": "Mensajes y avisos sin leer, próximos eventos de la agenda."
+      },
+      "icon": "book-open",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["FR"]
 }

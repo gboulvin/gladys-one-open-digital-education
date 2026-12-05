@@ -1,6 +1,6 @@
 # ONE / Open Digital Education
 
-ONE / Open Digital Education-Integration für Gladys Assistant.
+Schulportal für Grundschulen in Frankreich: Mitteilungsheft (cahier de liaison), Nachrichten und Kalender, gelesen von der Plattform ONE / Open Digital Education. Nur Cloud.
 
 ## Installation
 
@@ -10,12 +10,24 @@ ONE / Open Digital Education-Integration für Gladys Assistant.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Öffnen Sie den Tab **Konfiguration** und tragen Sie ein:
+
+- **Portaladresse**: die Adresse Ihres Schulportals, beginnend mit `https://`.
+- **Benutzername** und **Passwort**: die des Elternkontos. Das Passwort wird von Gladys gespeichert und nie in die Logs geschrieben.
+- **Aktualisierungsintervall**: wie oft das Portal gelesen wird (mindestens 5 Minuten, standardmäßig 15).
+
+Klicken Sie auf **Verbindung testen**: Eine Erfolgsmeldung zeigt die Zähler.
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Legen Sie das Gerät **ONE school portal** im Tab Erkennung an. Es hat vier schreibgeschützte Werte: ungelesene Nachrichten, ungelesene Mitteilungen, Termine heute und der nächste Termin.
 
-## Hilfe
+## Szenen und Dashboards
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-one-open-digital-education/issues).
+- **Auslöser**: _Neue Mitteilung im Mitteilungsheft_ (Filter nach Autor; Variablen: Titel, Autor, Datum) und _Neue ungelesene Nachricht_ (Variable: Anzahl). Beim Start vorhandene Mitteilungen lösen nichts aus.
+- **Aktion**: _Schuldaten aktualisieren_ liest das Portal sofort und liefert die drei Zähler.
+- **Widget**: _Schulübersicht_ zeigt Live-Zähler, die nächsten Termine und eine Schaltfläche zum Aktualisieren.
+
+## Gut zu wissen
+
+Die Plattform wird über dieselben Webseiten wie die Elternseite gelesen. Nicht jede Schule aktiviert jede Anwendung: Eine fehlende zählt als null. Lehnt das Portal die Anmeldung ab, wird das Verbindungssymbol rot.
