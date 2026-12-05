@@ -1,6 +1,6 @@
 # ONE / Open Digital Education
 
-ENT primaire : cahier de liaison et agenda
+School portal for primary schools in France: liaison book (cahier de liaison), messages and agenda, read from the ONE / Open Digital Education platform. Cloud only.
 
 ## Installation
 
@@ -10,12 +10,24 @@ ENT primaire : cahier de liaison et agenda
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in:
+
+- **Portal address**: the address of your school portal, starting with `https://`.
+- **Login** and **Password**: those of the parent account. The password is stored by Gladys and never written to the logs.
+- **Refresh interval**: how often the portal is read (5 minutes minimum, 15 by default).
+
+Click **Test the connection**: a success message shows the unread counters.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Create the **ONE school portal** device from the discovery tab. It has four read-only values: unread messages, unread liaison words, events today and the next agenda event.
 
-## Help
+## Scenes and dashboards
 
-A question or a problem? Ask on the [Gladys community forum](https://community.gladysassistant.com) or open an issue on the [GitHub repository](https://github.com/gboulvin/gladys-one-open-digital-education/issues).
+- **Triggers**: _New liaison word_ (filter by author; variables: title, author, date) and _New unread message_ (variable: unread count). The words already present at startup do not fire.
+- **Action**: _Refresh school data_ reads the portal now and returns the three counters.
+- **Widget**: _School overview_ shows live counters, the next events and a refresh button.
+
+## Good to know
+
+The platform is read through the same web pages as the parent site. Schools do not all enable every application: a missing one simply counts as zero. If the portal refuses the login, the connection badge turns red.
